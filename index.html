@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diagnóstico Legal · Creativa Legal</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap');
+*{box-sizing:border-box;margin:0;padding:0;}
+body{background:#fff;min-height:100vh;}
+#qr{font-family:'DM Sans',sans-serif;color:#222;max-width:600px;margin:0 auto;padding:2rem 1rem 3rem;}
+.screen{display:none;}.screen.active{display:block;}
+.quiz-logo{text-align:center;margin-bottom:1.75rem;}
+.quiz-logo img{width:72px;height:72px;object-fit:contain;}
+.intro-eyebrow{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#B8933A;margin-bottom:1.25rem;text-align:center;}
+.intro-title{font-family:'Playfair Display',serif;font-size:26px;font-weight:600;line-height:1.3;text-align:center;margin-bottom:.75rem;color:#111;}
+.intro-title em{font-style:italic;color:#B8933A;}
+.intro-sub{font-size:14px;color:#555;line-height:1.7;text-align:center;max-width:400px;margin:0 auto 2rem;}
+.intro-divider{width:36px;height:1.5px;background:#B8933A;margin:0 auto 2rem;}
+.promise-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:2rem;}
+.promise-item{background:#f8f7f4;border:0.5px solid #e0ddd5;border-radius:8px;padding:.85rem 1rem;}
+.promise-item-label{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#B8933A;margin-bottom:.3rem;}
+.promise-item-text{font-size:13px;color:#222;line-height:1.5;}
+.btn-start{width:100%;background:#1B3A4B;color:#fff;border:none;border-radius:8px;padding:1rem;font-family:'DM Sans',sans-serif;font-size:15px;font-weight:500;cursor:pointer;}
+.btn-disclaimer{font-size:11px;color:#888;text-align:center;margin-top:.75rem;}
+.progress-wrap{margin-bottom:1.75rem;}
+.progress-meta{display:flex;justify-content:space-between;align-items:center;margin-bottom:.5rem;}
+.progress-label{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#888;}
+.progress-count{font-size:11px;color:#B8933A;font-weight:500;}
+.progress-track{height:2px;background:#eee;border-radius:99px;overflow:hidden;}
+.progress-fill{height:100%;background:#B8933A;border-radius:99px;transition:width .4s ease;}
+.q-area-tag{font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:#B8933A;margin-bottom:.5rem;}
+.q-text{font-family:'Playfair Display',serif;font-size:20px;font-weight:400;line-height:1.45;margin-bottom:.4rem;color:#111;}
+.q-hint{font-size:12px;color:#888;margin-bottom:1.5rem;line-height:1.5;font-style:italic;}
+.options{display:flex;flex-direction:column;gap:9px;margin-bottom:1.5rem;}
+.opt{background:#fff;border:0.5px solid #ddd;border-radius:8px;padding:.9rem 1.1rem;display:flex;align-items:flex-start;gap:.75rem;cursor:pointer;transition:border-color .2s;text-align:left;width:100%;font-family:'DM Sans',sans-serif;}
+.opt:hover{border-color:#B8933A;}.opt.sel{border-color:#B8933A;background:#fdf9f2;}
+.opt-marker{width:18px;height:18px;min-width:18px;border-radius:50%;border:1px solid #ccc;display:flex;align-items:center;justify-content:center;margin-top:1px;}
+.opt.sel .opt-marker{background:#B8933A;border-color:#B8933A;}
+.opt-dot{width:7px;height:7px;border-radius:50%;background:#fff;display:none;}
+.opt.sel .opt-dot{display:block;}
+.opt-label{font-size:14px;color:#222;line-height:1.45;}
+.btn-next{width:100%;background:#1B3A4B;color:#fff;border:none;border-radius:8px;padding:.85rem;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:500;cursor:pointer;}
+.btn-next:disabled{opacity:.3;cursor:not-allowed;}
+.gate-wrap{text-align:center;}
+.gate-title{font-family:'Playfair Display',serif;font-size:22px;font-weight:600;margin-bottom:.6rem;color:#111;}
+.gate-sub{font-size:14px;color:#555;line-height:1.7;max-width:380px;margin:0 auto 1.75rem;}
+.gate-preview{background:#f8f7f4;border:0.5px solid #e0ddd5;border-radius:8px;padding:1rem 1.25rem;margin-bottom:1.5rem;text-align:left;}
+.gate-preview-label{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:#B8933A;margin-bottom:.6rem;}
+.gate-preview-items{display:flex;flex-direction:column;gap:.4rem;}
+.gate-preview-item{font-size:13px;color:#555;display:flex;align-items:center;gap:.5rem;}
+.gate-preview-item::before{content:"—";color:#B8933A;font-weight:500;}
+.field{width:100%;padding:.8rem 1rem;border:0.5px solid #ccc;border-radius:8px;background:#fff;color:#222;font-family:'DM Sans',sans-serif;font-size:14px;margin-bottom:.75rem;outline:none;}
+.field:focus{border-color:#B8933A;}
+.btn-unlock{width:100%;background:#B8933A;color:#fff;border:none;border-radius:8px;padding:.9rem;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:500;cursor:pointer;}
+.btn-unlock:disabled{opacity:.5;cursor:not-allowed;}
+.gate-legal{font-size:11px;color:#888;margin-top:.6rem;}
+.gate-error{font-size:12px;color:#D85A30;margin-bottom:.5rem;}
+.ml-status{font-size:11px;color:#888;text-align:center;margin-top:.5rem;min-height:16px;}
+.result-header{text-align:center;margin-bottom:2rem;}
+.result-greeting{font-size:13px;color:#888;margin-bottom:.3rem;}
+.result-eyebrow{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#B8933A;margin-bottom:.75rem;}
+.result-title{font-family:'Playfair Display',serif;font-size:22px;font-weight:600;line-height:1.35;margin-bottom:.75rem;color:#111;}
+.risk-meter{display:flex;align-items:center;justify-content:center;gap:6px;margin-bottom:1rem;}
+.risk-dot{width:10px;height:10px;border-radius:50%;background:#ddd;}
+.risk-label{font-size:12px;color:#888;margin-left:4px;}
+.result-summary{font-size:14px;color:#555;line-height:1.8;max-width:500px;margin:0 auto;}
+.areas-section-title{font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:#888;margin-bottom:1rem;margin-top:2rem;}
+.areas-grid{display:flex;flex-direction:column;gap:12px;margin-bottom:2rem;}
+.area-card{background:#fff;border:0.5px solid #e0ddd5;border-radius:8px;padding:1.1rem 1.25rem;}
+.area-card-top{display:flex;align-items:center;gap:1rem;margin-bottom:.75rem;}
+.area-name{font-size:13px;font-weight:500;flex:1;color:#111;}
+.area-bar-wrap{width:80px;height:3px;background:#eee;border-radius:99px;overflow:hidden;}
+.area-bar-fill{height:100%;border-radius:99px;}
+.area-tag{font-size:10px;letter-spacing:.08em;text-transform:uppercase;font-weight:500;min-width:48px;text-align:right;}
+.area-insight{background:#f8f7f4;border-radius:8px;padding:.7rem .9rem;margin-bottom:.6rem;}
+.area-insight-label{font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:#B8933A;margin-bottom:.25rem;}
+.area-insight-text{font-size:12px;color:#555;line-height:1.6;}
+.area-mito{border-left:2px solid #B8933A;padding:.5rem .75rem;margin-top:.5rem;}
+.area-mito-label{font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:#888;margin-bottom:.2rem;}
+.area-mito-text{font-size:12px;color:#222;line-height:1.55;}
+.area-mito-text strong{font-weight:500;color:#B8933A;}
+.cta-card{background:#f8f7f4;border:0.5px solid #e0ddd5;border-radius:12px;padding:1.5rem;margin-bottom:1rem;}
+.cta-service-tag{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#B8933A;margin-bottom:.5rem;}
+.cta-service-name{font-family:'Playfair Display',serif;font-size:19px;font-weight:600;margin-bottom:.6rem;color:#111;}
+.cta-service-desc{font-size:13px;color:#555;line-height:1.65;margin-bottom:1.25rem;}
+.cta-includes{display:flex;flex-direction:column;gap:.35rem;margin-bottom:1.25rem;}
+.cta-include-item{font-size:12px;color:#555;display:flex;align-items:center;gap:.5rem;}
+.cta-include-item::before{content:"✓";color:#B8933A;font-weight:600;}
+.btn-cta-main{width:100%;background:#1B3A4B;color:#fff;border:none;border-radius:8px;padding:.9rem;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:500;cursor:pointer;}
+.sil-sign{text-align:center;margin-top:1.75rem;font-size:13px;color:#888;line-height:1.8;padding-top:1.5rem;border-top:0.5px solid #eee;}
+.sil-sign strong{color:#222;font-weight:500;}
+.btn-restart{display:block;width:100%;background:transparent;border:0.5px solid #ddd;border-radius:8px;padding:.6rem;font-family:'DM Sans',sans-serif;font-size:12px;color:#888;cursor:pointer;margin-top:.75rem;}
+.blindado-banner{border:0.5px solid #1D9E75;border-radius:8px;padding:1.1rem 1.25rem;margin-bottom:1.5rem;text-align:center;}
+.blindado-banner-title{font-family:'Playfair Display',serif;font-size:16px;font-weight:600;color:#0F6E56;margin-bottom:.35rem;}
+.blindado-banner-text{font-size:13px;color:#555;line-height:1.65;}
+</style>
+</head>
+<body>
+<div id="qr">
+  <div class="screen active" id="s-intro">
+    <div class="quiz-logo"><img src="https://creativalegal.com.ar/wp-content/uploads/2021/01/Logo_Creativa-Legal_color_4-2048x2048.png" alt="Creativa Legal" /></div>
+    <p class="intro-eyebrow">Diagnóstico gratuito</p>
+    <h1 class="intro-title">¿Sabés qué nivel de riesgo legal<br>tiene <em>tu negocio digital</em>?</h1>
+    <p class="intro-sub">6 preguntas. Un diagnóstico honesto. Claridad sobre qué necesita tu negocio para operar protegido.</p>
+    <div class="intro-divider"></div>
+    <div class="promise-grid">
+      <div class="promise-item"><p class="promise-item-label">Lo que obtenés</p><p class="promise-item-text">Tu nivel de exposición legal, área por área</p></div>
+      <div class="promise-item"><p class="promise-item-label">Sin tecnicismos</p><p class="promise-item-text">Preguntas simples, resultado claro y accionable</p></div>
+      <div class="promise-item"><p class="promise-item-label">Para quién</p><p class="promise-item-text">Dueñas de negocios digitales en marcha</p></div>
+      <div class="promise-item"><p class="promise-item-label">Tiempo</p><p class="promise-item-text">Menos de 3 minutos</p></div>
+    </div>
+    <button class="btn-start" onclick="go('s-quiz')">Empezar el diagnóstico</button>
+    <p class="btn-disclaimer">Gratis · Sin compromiso · Resultado inmediato</p>
+  </div>
+
+  <div class="screen" id="s-quiz">
+    <div class="quiz-logo"><img src="https://creativalegal.com.ar/wp-content/uploads/2021/01/Logo_Creativa-Legal_color_4-2048x2048.png" alt="Creativa Legal" /></div>
+    <div class="progress-wrap">
+      <div class="progress-meta">
+        <span class="progress-label">Diagnóstico</span>
+        <span class="progress-count" id="p-count">1 / 6</span>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="p-fill" style="width:0%"></div></div>
+    </div>
+    <div id="q-container"></div>
+  </div>
+
+  <div class="screen" id="s-gate">
+    <div class="gate-wrap">
+      <div class="quiz-logo"><img src="https://creativalegal.com.ar/wp-content/uploads/2021/01/Logo_Creativa-Legal_color_4-2048x2048.png" alt="Creativa Legal" /></div>
+      <p style="font-size:32px;margin-bottom:1rem">🔐</p>
+      <h2 class="gate-title">Tu diagnóstico está listo</h2>
+      <p class="gate-sub">Dejá tu nombre y email para ver el resultado completo: tu nivel de exposición, análisis por área con insights reales y tu próximo paso concreto.</p>
+      <div class="gate-preview">
+        <p class="gate-preview-label">Tu resultado incluye</p>
+        <div class="gate-preview-items">
+          <p class="gate-preview-item">Nivel de riesgo legal de tu negocio</p>
+          <p class="gate-preview-item">Análisis de 6 áreas clave con insights reales</p>
+          <p class="gate-preview-item">Mitos que pueden estar costándote caro</p>
+          <p class="gate-preview-item">El primer paso concreto que deberías dar</p>
+        </div>
+      </div>
+      <input class="field" id="lead-name" type="text" placeholder="Tu nombre" />
+      <input class="field" id="lead-email" type="email" placeholder="Tu email" />
+      <p class="gate-error" id="gate-error" style="display:none"></p>
+      <button class="btn-unlock" id="btn-unlock" onclick="unlockResult()">Ver mi diagnóstico</button>
+      <p class="ml-status" id="ml-status"></p>
+      <p class="gate-legal">Sin spam. Podés darte de baja cuando quieras.</p>
+    </div>
+  </div>
+
+  <div class="screen" id="s-result">
+    <div class="quiz-logo"><img src="https://creativalegal.com.ar/wp-content/uploads/2021/01/Logo_Creativa-Legal_color_4-2048x2048.png" alt="Creativa Legal" /></div>
+    <div class="result-header">
+      <p class="result-greeting" id="r-greeting"></p>
+      <p class="result-eyebrow">Tu diagnóstico legal</p>
+      <h2 class="result-title" id="r-title"></h2>
+      <div class="risk-meter" id="r-meter"></div>
+      <p class="result-summary" id="r-summary"></p>
+    </div>
+    <div id="r-banner"></div>
+    <p class="areas-section-title">Análisis por área</p>
+    <div class="areas-grid" id="r-areas"></div>
+    <div class="cta-card" id="r-cta"></div>
+    <div class="sil-sign">
+      <strong>Silvana Sofía ✨</strong><br>
+      Fundadora de Creativa Legal<br>
+      <span style="font-size:12px;font-style:italic">La claridad y la estructura que sostienen tu libertad.</span>
+    </div>
+    <button class="btn-restart" onclick="restart()">Volver a empezar</button>
+  </div>
+</div>
+
+<script>
+const ML_API_KEY='eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiJ9.eyJhdWQiOiI0IiwianRpIjoiMDg5MGM0ODU2OTE3NWYwMjZlMmI4ZTFhMDhjOTVkZTY1N2MyNjkxN2Q0MTI4ZDcyYjU0OTVjYjg3YmJmMDkwMzZlZWI2YmQxNTU0ZjRlNzQiLCJpYXQiOjE3ODAzMjU2MzIuMDgxODkxLCJuYmYiOjE3ODAzMjU2MzIuMDgxODk0LCJleHAiOjQ5MzU5OTkyMzIuMDc1NDQxLCJzdWIiOiIxMzc5MzciLCJzY29wZXMiOltdfQ.YyhI0bffyBa6G9-CQV8iUyuufBgQolTVJe62Whv4L3vEmvcewM2bUPR1sTEJqikRJtH8Fk4XUG8ZlQGARYUk-Q410GrUv3Q_8bvLPfyHgek47utURgAyTw9I92qtyttXZFVfzXxqzI7Y3otX2ubkoxcnrTAqolO3Yz0nlGimhnk39NJiJpZKaaQpCJESsR4l8lG4P3IndBG47iRHs1emmAb8RSkV_loO_7gyJNciKQCw4HZ-g5LmoKy0fXOWyCdj-Xmy8lfnLupZoEJ22ZDcm_jS5wd8QLlmSSPiRhyBHTqT6FmvHOGAzV1XixhPM-R6uRIrc4FD-njgnovzto-2BJSiswWRXF17-9W1fQ7pzAwqkraaM66toTzfjfkS7z0F7AVAONabiaTrZZ21fyMXsMWhpifUwx69QPVqeA8Zp296nM7Bn_4u2EpFOfLoEz8-if7NHiJv02rmThyZwKGeY_5ti9jojzTQXFnpYSsXpuQhO3xRttovM36ZtZIobE_pzV99Pz6YTdxeOTagb0xS5czSFA7Bo7BvaDCaR3UknFtts2OTusxwuRMi7QeNfi99D21lV78SduQoNCrG8ethhi5HXWi9uVT7Q9aTosq3iQ95zfKbIg_iN2q9Q2EF1BJVFpA0lYHzi2A_-R_kXpxft9HytiV1Tnh0gibpcvEQuS4';
+const ML_GROUPS={alto:'189086081031865812',medio:'189086106656966424',bajo:'189086115776431595'};
+const questions=[
+  {area:"Identidad de marca",tag:"Protección de identidad",text:"Tu nombre de negocio, logo o metodología —¿alguien podría usarlos sin que puedas hacer nada?",hint:"Pensá si tu identidad está formalmente protegida, más allá de haberla publicado primero.",options:[{label:"Sí, y no tengo nada concreto que lo impida",score:3},{label:"Quizás, no lo sé con certeza",score:2},{label:"No, tengo protección concreta",score:0}],insight:{label:"Lo que muy pocas saben",text:"Publicar antes no te protege. En derecho de marcas, quien registra primero tiene prioridad —incluso sobre quien creó el nombre original."},mito:{mito:'"Mi marca ya está en Instagram, eso me protege."',realidad:"Las redes no otorgan ningún derecho exclusivo sobre un nombre. Solo el registro formal te da titularidad legal."}},
+  {area:"Contratos y acuerdos",tag:"Estructura contractual",text:"Cuando alguien te contrata o accede a tu servicio, ¿las condiciones quedan en un documento firmado?",hint:"Incluye propuestas formales, contratos digitales o términos en tu sitio.",options:[{label:"No, queda todo hablado o por mensaje",score:3},{label:"Tengo algo escrito pero es básico o informal",score:2},{label:"Sí, tengo contratos o términos claros",score:0}],insight:{label:"Lo que muy pocas saben",text:"Un mensaje de WhatsApp puede tener valor probatorio, pero nunca reemplaza un contrato. Sin cláusulas claras, cualquier conflicto se resuelve a favor de quien mejor argumente."},mito:{mito:'"Con que quede por escrito en un chat alcanza."',realidad:"Un chat muestra que hubo acuerdo, pero no define qué se acordó exactamente ni qué pasa si algo falla. Eso es lo que hace un contrato bien redactado."}},
+  {area:"Contenido y propiedad intelectual",tag:"PI & contenido",text:"Tu contenido, cursos, metodologías —¿sabés qué tan protegidos están si alguien los copia?",hint:"No se trata de haber publicado primero, sino de tener respaldo legal ante una copia.",options:[{label:"No lo había pensado en serio",score:3},{label:"Algo sé, pero hay zonas grises",score:2},{label:"Sí, tengo claridad y pasos tomados",score:0}],insight:{label:"Lo que muy pocas saben",text:"El derecho de autor existe desde que creás la obra, pero sin registro ni documentación, probar que sos la autora original ante un conflicto real es mucho más difícil."},mito:{mito:'"Si lo publiqué primero, es mío y puedo probarlo."',realidad:"La fecha de publicación ayuda, pero no es suficiente. La carga de la prueba puede recaer sobre vos —y sin documentación adecuada, esa prueba se complica."}},
+  {area:"Equipo y colaboraciones",tag:"Relaciones laborales",text:"Si trabajás con alguien —colaboradoras, VA, socias, proveedoras— ¿esa relación tiene un acuerdo escrito?",hint:"La informalidad en estas relaciones es una de las fuentes de conflicto más comunes en negocios digitales.",options:[{label:"Trabajo con personas sin acuerdos formales",score:3},{label:"Tenemos algo hablado pero no escrito",score:2},{label:"Sí, todo está formalizado o trabajo sola",score:0}],insight:{label:"Lo que muy pocas saben",text:"Sin un acuerdo escrito, los derechos sobre el trabajo que produce otra persona —incluyendo contenido, diseño o código— pueden quedar en disputa."},mito:{mito:'"Es alguien de confianza, no hace falta nada firmado."',realidad:"Los conflictos más costosos en negocios digitales suceden entre personas que se tenían confianza. Un acuerdo claro protege la relación, no la cuestiona."}},
+  {area:"Operación digital",tag:"Compliance & plataformas",text:"Tu web o plataforma digital —¿tiene políticas legales visibles y actualizadas?",hint:"Políticas de privacidad, términos de uso, cookies. No es decorativo: es una obligación legal.",options:[{label:"No tengo o no sé si las tengo",score:3},{label:"Tengo algo pero no sé si está bien",score:2},{label:"Sí, están vigentes y son específicas para mi negocio",score:0}],insight:{label:"Lo que muy pocas saben",text:"Usar una política genérica copiada de otro sitio no te protege. Si no refleja exactamente cómo operás vos, puede ser tan problemática como no tener ninguna."},mito:{mito:'"Copié los términos de otro sitio y los adapté, sirven."',realidad:"Las políticas legales deben ser específicas para tu modelo de negocio, tus plataformas y los datos que recopilás. Una política genérica puede ser inválida ante un reclamo."}},
+  {area:"Recorrido completo del cliente",tag:"Ciclo cliente & blindaje",text:"¿Tu estructura legal cubre todo el ciclo de tu cliente: la oferta, el onboarding, la entrega y los conflictos post-venta?",hint:"No se trata de tener un contrato, sino de que cada etapa del recorrido esté cubierta.",options:[{label:"No, solo tengo algo en alguna etapa",score:3},{label:"Más o menos, pero hay huecos entre etapas",score:2},{label:"Sí, cada etapa tiene su respaldo legal",score:0}],insight:{label:"Lo que muy pocas saben",text:"La mayoría de los conflictos en negocios digitales no surgen de mala fe —surgen de etapas sin cobertura legal. Una sola etapa descubierta puede invalidar toda la estructura anterior."},mito:{mito:'"Tengo contrato, entonces estoy cubierta."',realidad:"Un contrato protege el acuerdo inicial, pero si el onboarding, la entrega o la resolución de conflictos no están definidos, el contrato solo resuelve una parte del problema."}}
+];
+function riskLevel(score){
+  if(score===3)return{tag:'Alta',color:'#D85A30',pct:100};
+  if(score===2)return{tag:'Media',color:'#BA7517',pct:66};
+  return{tag:'Baja',color:'#1D9E75',pct:15};
+}
+const results={
+  alto:{title:"Tu negocio digital opera con exposición legal alta.",meterFill:5,meterColor:"#D85A30",meterLabel:"Exposición alta",summary:"Encontramos señales claras de vulnerabilidad en varias áreas de tu estructura. Esto no significa que algo malo vaya a pasar —pero sí que cuando aparezca un conflicto, vas a enfrentarlo sin red de protección. La buena noticia: tiene solución, y empieza con entender exactamente dónde estás parada.",banner:null,cta:{tag:"Tu próximo paso recomendado",name:"Mapa Legal Personalizado",desc:"Un diagnóstico estratégico hecho específicamente para tu negocio digital. Revisamos tu estructura real, identificamos los puntos de exposición y te damos una hoja de ruta concreta para proteger lo que construiste.",includes:["Análisis de tu situación legal actual","Identificación de riesgos prioritarios","Hoja de ruta con pasos concretos","Sesión 1:1 con Silvana Sofía"],cta:"Quiero mi Mapa Legal →",url:"https://asesoriamapalegal.subscribepage.io"}},
+  medio:{title:"Tu negocio tiene bases, pero hay huecos que importan.",meterFill:3,meterColor:"#BA7517",meterLabel:"Exposición media",summary:"Tomaste pasos en la dirección correcta, pero hay áreas donde tu negocio todavía está expuesto. Son esas zonas grises las que generan conflictos cuando el negocio crece. Con claridad y estructura específica para tu modelo, se resuelven.",banner:null,cta:{tag:"Tu próximo paso recomendado",name:"Mapa Legal Personalizado",desc:"Saber que hay huecos no alcanza —necesitás saber exactamente cuáles son los tuyos y en qué orden resolverlos. El Mapa Legal te da esa claridad específica para tu negocio, no una respuesta genérica.",includes:["Diagnóstico específico para tu modelo de negocio","Priorización de riesgos reales","Plan de acción ordenado","Sesión 1:1 con Silvana Sofía"],cta:"Quiero mi Mapa Legal →",url:"https://asesoriamapalegal.subscribepage.io"}},
+  bajo:{title:"Tu negocio tiene una estructura legal sólida.",meterFill:1,meterColor:"#1D9E75",meterLabel:"Exposición baja",summary:"Hiciste muchas cosas bien —y eso no es lo más común. Aun así, en negocios digitales siempre hay una pieza que falta o que necesita actualización, especialmente cuando el negocio crece o se diversifica. El punto de partida más concreto que te queda: asegurarte de que esa protección no tenga huecos invisibles entre etapas del recorrido de tu cliente.",banner:{title:"Tu negocio está mejor protegido que el 80% de los negocios digitales",text:"Eso es un activo real. La pregunta que vale hacerse cuando ya tenés estructura es si esa protección cubre cada etapa del recorrido de tu cliente —la oferta, el onboarding, la entrega, los conflictos post-venta."},cta:{tag:"Una pregunta para seguir creciendo protegida",name:"¿Tu recorrido completo está blindado?",desc:"Muchas estructuras sólidas tienen huecos invisibles entre etapas. El Mapa Legal los detecta —y los cierra— antes de que se conviertan en un problema real.",includes:["Revisión del ciclo completo de tu cliente","Detección de huecos entre etapas","Recomendaciones específicas para tu modelo","Sesión 1:1 con Silvana Sofía"],cta:"Quiero revisar mi estructura completa →",url:"https://asesoriamapalegal.subscribepage.io"}}
+};
+let cur=0,scores=[],areaScores=[],leadName='',leadEmail='',resultKey='';
+function go(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');}
+function renderQ(){
+  const q=questions[cur];
+  document.getElementById('p-fill').style.width=Math.round((cur/questions.length)*100)+'%';
+  document.getElementById('p-count').textContent=(cur+1)+' / '+questions.length;
+  document.getElementById('q-container').innerHTML=`<p class="q-area-tag">${q.tag}</p><p class="q-text">${q.text}</p><p class="q-hint">${q.hint}</p><div class="options">${q.options.map((o,i)=>`<button class="opt" data-i="${i}" onclick="pick(${i},${o.score})"><span class="opt-marker"><span class="opt-dot"></span></span><span class="opt-label">${o.label}</span></button>`).join('')}</div><button class="btn-next" id="btn-n" disabled onclick="next()">${cur===questions.length-1?'Ver mi resultado':'Siguiente'}</button>`;
+}
+function pick(i,score){
+  document.querySelectorAll('.opt').forEach(b=>b.classList.remove('sel'));
+  document.querySelector(`.opt[data-i="${i}"]`).classList.add('sel');
+  scores[cur]=score;
+  areaScores[cur]={area:questions[cur].area,score,insight:questions[cur].insight,mito:questions[cur].mito};
+  document.getElementById('btn-n').disabled=false;
+}
+function next(){if(scores[cur]===undefined)return;cur++;cur<questions.length?renderQ():go('s-gate');}
+async function unlockResult(){
+  const n=document.getElementById('lead-name').value.trim();
+  const e=document.getElementById('lead-email').value.trim();
+  const errEl=document.getElementById('gate-error');
+  errEl.style.display='none';
+  if(!e||!e.includes('@')){document.getElementById('lead-email').style.borderColor='#D85A30';errEl.textContent='Por favor ingresá un email válido.';errEl.style.display='block';return;}
+  leadName=n;leadEmail=e;
+  const ratio=scores.reduce((a,b)=>a+b,0)/(questions.length*3);
+  resultKey=ratio>=0.55?'alto':ratio>=0.2?'medio':'bajo';
+  const btn=document.getElementById('btn-unlock');
+  btn.disabled=true;btn.textContent='Enviando...';
+  document.getElementById('ml-status').textContent='Guardando tu diagnóstico...';
+  await subscribeML(n,e,resultKey);
+  buildResult();go('s-result');
+}
+async function subscribeML(name,email,riskKey){
+  const status=document.getElementById('ml-status');
+  try{
+    const res=await fetch('https://connect.mailerlite.com/api/subscribers',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+ML_API_KEY},body:JSON.stringify({email,fields:{name},groups:[ML_GROUPS[riskKey]]})});
+    status.textContent=res.ok?'✓ Diagnóstico guardado en tu email.':'';
+  }catch(e){status.textContent='';}
+}
+function buildResult(){
+  const r=results[resultKey];
+  const firstName=leadName.split(' ')[0]||'';
+  document.getElementById('r-greeting').textContent=firstName?`${firstName}, esto es lo que encontramos:`:'Esto es lo que encontramos:';
+  document.getElementById('r-title').textContent=r.title;
+  document.getElementById('r-summary').textContent=r.summary;
+  let dots='';for(let i=0;i<6;i++)dots+=`<div class="risk-dot" style="${i<r.meterFill?'background:'+r.meterColor:''}"></div>`;
+  dots+=`<span class="risk-label">${r.meterLabel}</span>`;
+  document.getElementById('r-meter').innerHTML=dots;
+  const bannerEl=document.getElementById('r-banner');
+  bannerEl.innerHTML=r.banner?`<div class="blindado-banner"><p class="blindado-banner-title">${r.banner.title}</p><p class="blindado-banner-text">${r.banner.text}</p></div>`:'';
+  document.getElementById('r-areas').innerHTML=areaScores.map(a=>{const rl=riskLevel(a.score);return`<div class="area-card"><div class="area-card-top"><span class="area-name">${a.area}</span><div class="area-bar-wrap"><div class="area-bar-fill" style="width:${rl.pct}%;background:${rl.color}"></div></div><span class="area-tag" style="color:${rl.color}">${rl.tag}</span></div><div class="area-insight"><p class="area-insight-label">${a.insight.label}</p><p class="area-insight-text">${a.insight.text}</p></div><div class="area-mito"><p class="area-mito-label">Mito frecuente</p><p class="area-mito-text">${a.mito.mito}<br><strong>Realidad:</strong> ${a.mito.realidad}</p></div></div>`;}).join('');
+  const c=r.cta;
+  document.getElementById('r-cta').innerHTML=`<p class="cta-service-tag">${c.tag}</p><p class="cta-service-name">${c.name}</p><p class="cta-service-desc">${c.desc}</p><div class="cta-includes">${c.includes.map(i=>`<p class="cta-include-item">${i}</p>`).join('')}</div><button class="btn-cta-main" onclick="window.open('${c.url}','_blank')">${c.cta}</button>`;
+}
+function restart(){
+  cur=0;scores=[];areaScores=[];leadName='';leadEmail='';resultKey='';
+  document.getElementById('lead-name').value='';
+  document.getElementById('lead-email').value='';
+  document.getElementById('btn-unlock').disabled=false;
+  document.getElementById('btn-unlock').textContent='Ver mi diagnóstico';
+  document.getElementById('ml-status').textContent='';
+  go('s-intro');renderQ();
+}
+renderQ();go('s-intro');
+</script>
+</body>
+</html>
